@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TubeDigest — Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page">
+    <div class="container container-narrow">
+      <header class="app-header">
+        <div class="logo"></div>
+        <h1>TubeDigest Settings</h1>
+      </header>
+
+      <section class="card">
+        <label class="field-label" for="apiKey">Claude API Key</label>
+        <div class="row">
+          <input
+            type="password"
+            id="apiKey"
+            class="input mono"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+          />
+          <button id="toggleKey" class="btn btn-small" type="button">Show</button>
+        </div>
+        <p class="hint">
+          Your API key is stored locally in your browser only. It is never sent to
+          any server other than Anthropic's API directly.
+        </p>
+        <div class="row">
+          <button id="testKey" class="btn btn-small">Test API Key</button>
+          <span id="testResult" class="test-result"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="field-label" for="threshold">
+          Watch threshold: <span id="thresholdValue">45</span>s
+        </label>
+        <input type="range" id="threshold" min="0" max="3" step="1" value="2" class="slider" />
+        <p class="hint">How long you must watch before a video is captured.</p>
+      </section>
+
+      <section class="card">
+        <label class="field-label" for="language">Preferred digest language</label>
+        <select id="language" class="input">
+          <option value="English">English</option>
+          <option value="French">French</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+      </section>
+
+      <section class="card">
+        <label class="field-label" for="maxTokens">
+          Max transcript length: <span id="maxTokensValue">4000</span> tokens
+        </label>
+        <input type="range" id="maxTokens" min="0" max="2" step="1" value="2" class="slider" />
+        <p class="hint">Higher = more context per video, higher API cost.</p>
+      </section>
+
+      <section class="card danger-card">
+        <button id="clearData" class="btn btn-danger">Clear all data</button>
+        <p class="hint">Wipes your API key, current session and all history.</p>
+      </section>
+
+      <div id="saveStatus" class="save-status"></div>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

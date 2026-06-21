@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TubeDigest — Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page">
+    <header class="app-header dashboard-header">
+      <div class="logo"></div>
+      <h1>TubeDigest</h1>
+      <div class="spacer"></div>
+      <button id="generateBtn" class="btn btn-primary">Generate Digest</button>
+      <button id="newSessionBtn" class="btn">New Session</button>
+      <a id="settingsLink" class="btn" href="#">Settings</a>
+    </header>
+
+    <div id="apiWarn" class="warn-banner">
+      ⚠️ No Claude API key set. Add it in Settings to generate digests.
+    </div>
+
+    <div id="currentSessionBar" class="session-bar"></div>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <h2 class="sidebar-title">History</h2>
+        <div id="historyList" class="history-list"></div>
+      </aside>
+
+      <section id="detail" class="detail">
+        <div class="empty-state">
+          <p>Select a session from the left, or generate a digest from your current
+          watch session.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

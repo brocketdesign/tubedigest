@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TubeDigest</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        width: 300px;
+        min-height: 200px;
+        margin: 0;
+        padding: 16px;
+      }
+      .popup-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .popup-logo {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        background: var(--accent);
+      }
+      .popup-title {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .count {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 14px;
+      }
+      .count strong {
+        color: var(--text-primary);
+        font-size: 22px;
+      }
+      .btn-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .links {
+        margin-top: 14px;
+        text-align: center;
+      }
+      .links a {
+        color: var(--text-secondary);
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .links a:hover {
+        color: var(--accent);
+      }
+      .warn {
+        display: none;
+        background: #2a1416;
+        border: 1px solid #5c2228;
+        color: #ffb3b8;
+        font-size: 12px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      .warn.show {
+        display: block;
+      }
+      #status {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 10px;
+        min-height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="popup-header">
+      <div class="popup-logo"></div>
+      <div class="popup-title">TubeDigest</div>
+    </div>
+
+    <div id="apiWarn" class="warn">⚠️ Set your Claude API key in Settings.</div>
+
+    <div class="count">
+      <strong id="count">0</strong> videos captured this session
+    </div>
+
+    <div class="btn-stack">
+      <button id="generate" class="btn btn-primary">Generate Digest</button>
+      <button id="dashboard" class="btn">Open Dashboard</button>
+    </div>
+
+    <div id="status"></div>
+
+    <div class="links">
+      <a id="settings" href="#">Settings</a>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
